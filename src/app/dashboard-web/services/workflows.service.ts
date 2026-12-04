@@ -6,12 +6,16 @@ import { environment } from '@environments/environment';
 export class WorkflowsService {
     private httpClient = inject(HttpClient);
 
-    lanzarProceso(scheduleId: string, cronExpression: string, filePath: string) {
+    lanzarProceso(cronExpression: string) {
         return this.httpClient.post(
             `${environment.urlWorflowCSV}/automatic`,
-            { scheduleId, cronExpression, filePath },
+            { cronExpression },
             { responseType: 'text' }
         );
+    }
+
+    stopProccess() {
+
     }
 
 }

@@ -2,11 +2,12 @@ import { Component , inject} from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { SideMenu } from '../../components/side-menu/side-menu';
 import { ThemeService } from '../../../shared/services/theme.service';
-import { PanelWorkflow } from '../panel-workflow/panel-workflow';
+import PanelSchedules from '../panel-schedules/panel-schedules';
+
 
 @Component({
   selector: 'app-dashboard-page',
-  imports: [RouterOutlet,SideMenu, PanelWorkflow],
+  imports: [RouterOutlet,SideMenu, PanelSchedules],
   templateUrl: './dashboard-page.html',
 })
 export default class DashboardPage {

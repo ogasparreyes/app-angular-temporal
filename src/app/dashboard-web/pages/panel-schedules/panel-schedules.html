@@ -1,0 +1,64 @@
+<div class="table-container border rounded overflow-hidden">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0 text-nowrap">
+            <thead>
+                <tr>
+                    <th scope="col">Status</th>
+                    <th scope="col">Workflow ID</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="badge badge-running">Running <i class="bi bi-activity"></i></span>
+                    </td>
+                    <td><a class="run-link" href="#">Workflow UNO</a></td>
+
+                    <td><a class="run-link" href="#">MigracionWorkflow</a></td>
+
+                    <td class="text-nowrap">
+                        <button type="button" class="btn btn-sm btn-outline theme-primary me-1" (click)="lanzarProceso()"
+                            [disabled]="enviando" [attr.aria-busy]="enviando">
+                            @if (enviando) {
+                            <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+                            } @else {
+                            <i class="bi bi-play-fill me-1" aria-hidden="true"></i>
+                            }
+                            Ejecutar
+                        </button>
+
+                        <button type="button" class="btn btn-sm btn-outline theme-danger" >
+                            <i class="bi bi-pause-fill me-1" aria-hidden="true"></i>
+                            Pausar
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex align-items-center justify-content-between px-3 py-2 border-top">
+        <select class="form-select form-select-sm w-auto" aria-label="Filas por página">
+            <option selected>100</option>
+            <option>50</option>
+            <option>25</option>
+        </select>
+
+        <nav aria-label="Paginación">
+            <ul class="pagination pagination-sm mb-0">
+                <li class="page-item active"><span class="page-link">1</span></li>
+            </ul>
+        </nav>
+
+        <div class="d-flex gap-3">
+            <button type="button" class="btn btn-link text-secondary p-0" aria-label="Página anterior" disabled>
+                <i class="bi bi-arrow-left"></i>
+            </button>
+            <button type="button" class="btn btn-link text-secondary p-0" aria-label="Página siguiente" disabled>
+                <i class="bi bi-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+</div>
